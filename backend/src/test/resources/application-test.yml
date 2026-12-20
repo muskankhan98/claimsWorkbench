@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:claims;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+claims:
+  sla-days: 10
+  storage-dir: ${java.io.tmpdir}/claims-test-docs
+  dispatch-interval-ms: 3600000
+  max-delivery-attempts: 3
+  simulated-failure-rate: 0
+  seed-demo-data: false
+  allowed-origins: http://localhost:5173
