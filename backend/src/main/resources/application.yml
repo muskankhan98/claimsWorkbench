@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: claims-workbench
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/claims}
+    username: ${DB_USER:claims}
+    password: ${DB_PASSWORD:claims}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+server:
+  port: 8080
+  error:
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+claims:
+  sla-days: 10                    # open claims older than this are flagged as SLA-breached
+  storage-dir: ./data/documents   # local filesystem document store (see ADR-005)
+  dispatch-interval-ms: 5000      # how often pending repairer messages are picked up
+  max-delivery-attempts: 3
+  simulated-failure-rate: 0.25    # simulated repairer gateway flakiness, 0 to disable
+  seed-demo-data: true
+  allowed-origins: http://localhost:5173
